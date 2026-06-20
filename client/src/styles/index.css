@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FlixFusion: base theme — dark by default, ThemeContext (future light
+   mode) will toggle the 'dark' class on <html> per Tailwind's darkMode:
+   'class' strategy configured in tailwind.config.js. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-flix-bg text-flix-text font-sans antialiased;
+}
+
+/* FlixFusion: hides scrollbars on horizontally-scrolling movie rows
+   while keeping the scroll functionality itself — the visual pattern
+   every streaming UI uses for its rows. */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* FlixFusion: shimmer animation used by Skeleton.jsx loading states. */
+@keyframes flix-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.flix-shimmer {
+  background: linear-gradient(90deg, #1f1c2c 0%, #2a2638 50%, #1f1c2c 100%);
+  background-size: 800px 100%;
+  animation: flix-shimmer 1.4s linear infinite;
+}

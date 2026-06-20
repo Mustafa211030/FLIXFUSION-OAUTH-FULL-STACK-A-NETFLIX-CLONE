@@ -1,0 +1,43 @@
+# FlixFusion: Render "Blueprint" config — lets Render provision this
+# service automatically from this file instead of manual dashboard
+# clicking. Real secrets (MONGO_URI, JWT_SECRET, GOOGLE_CLIENT_SECRET,
+# TMDB_API_KEY) are deliberately NOT in this file — `sync: false` means
+# Render will prompt for them in the dashboard instead of storing them in
+# version control.
+services:
+  - type: web
+    name: flixfusion-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_COOKIE_NAME
+        value: ff_session
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CALLBACK_URL
+        sync: false
+      - key: TMDB_API_KEY
+        sync: false
+      - key: TMDB_BASE_URL
+        value: https://api.themoviedb.org/3
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: 200
